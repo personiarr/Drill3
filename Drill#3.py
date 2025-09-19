@@ -1,21 +1,53 @@
 from pico2d import *
 
+open_canvas()  # 캔버스를 먼저 엽니다
+
 character = load_image('character.png')
 grass = load_image('grass.png')
 
-open_canvas(800,600)
 
 x = 400
 y = 90
 
+
+def move_ractangle():
+    global x,y
+    for i in range(400,801,5):
+        x=i
+        character.draw_now(x, y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+    for i in range(90,600,5):
+        y=i
+        character.draw_now(x,y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+    for i in range(800,-1,-5):
+        x=i
+        character.draw_now(x,y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+    for i in range(600,89,-5):
+        y=i
+        character.draw_now(x,y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+    for i in range(0,401,5):
+        x=i
+        character.draw_now(x,y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+
 while True:
-    character.draw_now(x,y)
-    grass.draw_now(x,y)
+
+
     move_ractangle()
-    move_triangle()
-    move_circle()
-
-
-
+    """move_triangle()
+    move_circle()"""
 
 close_canvas()
