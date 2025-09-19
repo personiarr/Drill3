@@ -42,12 +42,34 @@ def move_ractangle():
         grass.draw_now(400, 30)
         delay(0.01)
         clear_canvas_now()
+def move_triangle():
+    global x,y
+    for i in range(400,656,5):
+        x=i
+        character.draw_now(x,y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+    for i in range(0,256,5):
+        character.draw_now(x-i,y+(i*3**0.5/2))
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+    for i in range(255,511,5):
+        character.draw_now(x-i,y+((510-i)*3**0.5/2))
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
+    for i in range(145,401,5):
+        x=i
+        character.draw_now(x,y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
 
 while True:
-
-
     move_ractangle()
-    """move_triangle()
-    move_circle()"""
+    move_triangle()
+    """move_circle()"""
 
 close_canvas()
