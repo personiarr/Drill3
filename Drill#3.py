@@ -1,5 +1,5 @@
 from pico2d import *
-
+import math
 open_canvas()  # 캔버스를 먼저 엽니다
 
 character = load_image('character.png')
@@ -66,10 +66,18 @@ def move_triangle():
         grass.draw_now(400, 30)
         delay(0.01)
         clear_canvas_now()
-
+def move_circle():
+    global x,y
+    for i in range(270,270-361,-5):
+        x=400+210*math.cos(math.radians(i))
+        y=300+210*math.sin(math.radians(i))
+        character.draw_now(x,y)
+        grass.draw_now(400, 30)
+        delay(0.01)
+        clear_canvas_now()
 while True:
     move_ractangle()
     move_triangle()
-    """move_circle()"""
+    move_circle()
 
 close_canvas()
